@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.75"/>
+    <title>The Phantom BBS</title>
+	
+<meta name="description" content="The Phantom BBS - A modern take on an old communications platform">
+<style>
+        html, body {
+            background-color: #0c1d12;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+        }
+        .container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 90vh;
+        }
+        .divWithBorder {
+            border: 40px solid #808080; /* Adjust the thickness and color */
+            border-radius: 15px; /* Gives it a bit of a curve */
+            background-color: #808080; /* Set the background color to gray or adjust as needed */
+            width: 1024px; /* Adjust the width */
+            height: 650px; /* Adjust the height */
+            position: relative; /* Allows for positioning content inside */
+          }
+          
+          /* You can also add some screen styling inside the border */
+          .screen {
+            background-color: #000;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px; /* Adjust as needed */
+          }
+          a, a:visited {
+            color: #000000;
+            text-shadow: 1px 1px 2px #00ff00, 0 0 1vmin #00ff00, 0 0 5px #00ff00;
+            text-decoration: none;
+          }
+          a:hover, hr {
+            color: #00ff00;
+          }
+    </style>
+</head>
+
+<body>
+    <div style="text-align:center"><a href="index.html">H O M E</a></div>
+    <div class="container">
+    <div class="divWithBorder">
+        <div class="screen">
+            <div id="fTelnetContainer" class="fTelnetContainer"></div>
+            <script>document.write('<script src="//embed-v2.ftelnet.ca/js/ftelnet-loader.norip.xfer.js?v=' + (new Date()).getTime() + '"><\/script>');</script>
+            <script>
+                var Options = new fTelnetOptions();
+                Options.BareLFtoCRLF = false;
+                Options.BitsPerSecond = 115200;
+                Options.ConnectionType = 'telnet';
+                Options.Emulation = 'ansi-bbs';
+                Options.Enter = '\r';
+                Options.Font = 'CP437';
+                Options.ForceWss = false;
+                Options.Hostname = 'bbs.phantombbs.info';
+                Options.LocalEcho = false;
+                Options.NegotiateLocalEcho = true;
+                Options.Port = 23;
+                Options.ProxyHostname = 'proxy-us-ga.ftelnet.ca';
+                Options.ProxyPort = 80;
+                Options.ScreenColumns = 80;
+                Options.ScreenRows = 25;
+                Options.SendLocation = false;
+                Options.SplashScreen = 'G1swOzQwOzM3bRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF0G1szOEPb29wNChtbMzlD39vb3CAg3NvbIBtbMW0bWzE7MjU1OzI1NTsyNTV0VGhlIFBoYW50b20gQkJTDQobWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXQbWzZDG1sxbRtbMTsyNTU7MjU1OzI1NXTc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3NzcG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF0G1s4Q9zc29vb29zfICAbWzE7MzNtG1sxOzI1NTsyNTU7ODd0VGVsbmV0G1swOzMxbRtbMDswOzA7MHQbWzE7MTcxOzA7MHQ6G1sxOzMzbRtbMTsyNTU7MjU1Ozg3dCAbWzM3bRtbMTsyNTU7MjU1OzI1NXRiYnMucGhhbnRvbWJicy5pbmZvDQobWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXQbWzZDG1sxbRtbMTsyNTU7MjU1OzI1NXTbG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF02xtbNDRtG1swOzA7MDsxNzF039/f39/f39/f39/f39/f39/fG1s0MG0bWzA7MDswOzB03dvb2xtbMW0bWzE7MjU1OzI1NTsyNTV02xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdBtbNUPc29vf29vc39vb3CAgG1sxOzMzbRtbMTsyNTU7MjU1Ozg3dFN5c09wG1swOzMxbRtbMDswOzA7MHQbWzE7MTcxOzA7MHQ6G1sxOzMzbRtbMTsyNTU7MjU1Ozg3dCAbWzM3bRtbMTsyNTU7MjU1OzI1NXRVYmVyLUdlZWsNChtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdBtbNkMbWzFtG1sxOzI1NTsyNTU7MjU1dNsbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXTbG1s0NG0bWzA7MDswOzE3MXQgICAbWzFtG1sxOzI1NTsyNTU7MjU1dCEgRSBSIFIgTyBSG1swOzQ0bRtbMDswOzA7MTcxdBtbMTsxNzE7MTcxOzE3MXQgG1sxbRtbMTsyNTU7MjU1OzI1NXQhG1swOzQ0bRtbMDswOzA7MTcxdBtbMTsxNzE7MTcxOzE3MXQgIBtbNDBtG1swOzA7MDswdN3bG1sxOzQ3OzMwbRtbMDsxNzE7MTcxOzE3MXQbWzE7ODc7ODc7ODd03xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdNsbWzFtG1sxOzI1NTsyNTU7MjU1dNsbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXQgICAg29vb29vc39vb3N/b2yDc3A0KG1s2QxtbMW0bWzE7MjU1OzI1NTsyNTV02xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdNsbWzQ0bRtbMDswOzA7MTcxdCAgICAgG1sxbRtbMTsyNTU7MjU1OzI1NXTbG1swOzQ0bRtbMDswOzA7MTcxdBtbMTsxNzE7MTcxOzE3MXQgICAgICAgG1sxbRtbMTsyNTU7MjU1OzI1NXTbG1swOzQ0bRtbMDswOzA7MTcxdBtbMTsxNzE7MTcxOzE3MXQgICAgG1s0MG0bWzA7MDswOzB03dvb2xtbMW0bWzE7MjU1OzI1NTsyNTV02xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdCAgINvb3N/f29vb3N/f39zc29vb29vb3NwNChtbNkMbWzFtG1sxOzI1NTsyNTU7MjU1dNsbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXTbG1s0NG0bWzA7MDswOzE3MXQgICAgIBtbMW0bWzE7MjU1OzI1NTsyNTV02xtbMDs0NG0bWzA7MDswOzE3MXQbWzE7MTcxOzE3MTsxNzF0ICAgICAgIBtbMW0bWzE7MjU1OzI1NTsyNTV02xtbMDs0NG0bWzA7MDswOzE3MXQbWzE7MTcxOzE3MTsxNzF0ICAgIBtbNDBtG1swOzA7MDswdN3b29sbWzFtG1sxOzI1NTsyNTU7MjU1dNsbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXQgINvb39zb29zc3Nzb29vb29vb29vb29vb29vcDQobWzZDG1sxbRtbMTsyNTU7MjU1OzI1NXTbG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF02xtbNDRtG1swOzA7MDsxNzF0ICAgICAgIBtbMW0bWzE7MjU1OzI1NTsyNTV03N/f39wbWzA7NDRtG1swOzA7MDsxNzF0G1sxOzE3MTsxNzE7MTcxdCAgICAgIBtbNDBtG1swOzA7MDswdN3bG1s0NzszMG0bWzA7MTcxOzE3MTsxNzF0G1sxOzA7MDswdG8bWzQwOzM3bRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF02xtbMW0bWzE7MjU1OzI1NTsyNTV02xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdCDb2yDb29vfINvb29vbIN/b29vb29vb29vb29vb3A0KG1s2QxtbMW0bWzE7MjU1OzI1NTsyNTV02xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdNsbWzQ0bRtbMDswOzA7MTcxdCAgICAgIBtbMW0bWzE7MjU1OzI1NTsyNTV03xtbMDs0NG0bWzA7MDswOzE3MXQbWzE7MTcxOzE3MTsxNzF0ICAbWzFtG1sxOzI1NTsyNTU7MjU1dCAbWzA7NDRtG1swOzA7MDsxNzF0G1sxOzE3MTsxNzE7MTcxdCAgG1sxbRtbMTsyNTU7MjU1OzI1NXTfG1swOzQ0bRtbMDswOzA7MTcxdBtbMTsxNzE7MTcxOzE3MXQgICAgIBtbNDBtG1swOzA7MDswdN3bG1s0NzszMG0bWzA7MTcxOzE3MTsxNzF0G1sxOzA7MDswdG8bWzQwOzM3bRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF02xtbMW0bWzE7MjU1OzI1NTsyNTV02xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdCDbINvb2yAg29vb29vbICDb29vb29vb29/f39/f29vcDQobWzZDG1sxbRtbMTsyNTU7MjU1OzI1NXTbG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF02xtbNDRtG1swOzA7MDsxNzF03Nzc3Nzc3Nzc3Nzc3Nzc3NzcG1s0MG0bWzA7MDswOzB03dsbWzQ3OzMwbRtbMDsxNzE7MTcxOzE3MXQbWzE7MDswOzB0IBtbNDA7MzdtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXTbG1sxbRtbMTsyNTU7MjU1OzI1NXTbG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF02yDb29sgICDb29vb3yAgINvb29vb29sbWzE7MzRtG1sxOzg3Ozg3OzI1NXTb29vb2xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdCAgIN/b3A0KG1s2QxtbMW0bWzE7MjU1OzI1NTsyNTV0398bWzQ3bRtbMDsxNzE7MTcxOzE3MXTf3xtbNDBtG1swOzA7MDswdN/f39/f39/f39/f39/f39/fG1s0N20bWzA7MTcxOzE3MTsxNzF0398bWzQwbRtbMDswOzA7MHTf3xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdNsg29sgICAbWzMxbRtbMTsxNzE7MDswdNwbWzM3bRtbMTsxNzE7MTcxOzE3MXQg29sgICAbWzMxbRtbMTsxNzE7MDswdNwbWzM3bRtbMTsxNzE7MTcxOzE3MXQgINvb29vbG1sxOzM0bRtbMTs4Nzs4NzsyNTV029vb29vb29sbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXQgINvb3A0KG1sxbRtbMTsyNTU7MjU1OzI1NXTb29vb29vb29vb29vb39/f39/f39/f39/f39/f39/fG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF02yDb2yAgG1szMW0bWzE7MTcxOzA7MHTb2xtbMzdtG1sxOzE3MTsxNzE7MTcxdCDb2yAgG1szMW0bWzE7MTcxOzA7MHTb2xtbMzdtG1sxOzE3MTsxNzE7MTcxdCAg29vb29sbWzE7MzRtG1sxOzg3Ozg3OzI1NXTb29vb29vb2xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdCAg29vb3A0KG1sxbRtbMTsyNTU7MjU1OzI1NXTb2xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdNvbG1sxbRtbMTsyNTU7MjU1OzI1NXTb29vb29vb29sbWzMxbRtbMTsyNTU7ODc7ODd0IBtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdM0vzVvExF3Nzc0bWzFtG1sxOzI1NTsyNTU7MjU1dCAbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXSzG1sxOzMxbRtbMTsyNTU7ODc7ODd0ICAgIBtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdNvbINvb29wbWzMxbRtbMTsxNzE7MDswdNvbG1szN20bWzE7MTcxOzE3MTsxNzF03Nvb3CAbWzMxbRtbMTsxNzE7MDswdNvbG1szN20bWzE7MTcxOzE3MTsxNzF0INvb29vb29vb2xtbMTszNG0bWzE7ODc7ODc7MjU1dNvb29vbG1s0N20bWzA7MTcxOzE3MTsxNzF02xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdCAg29vb3A0KG1sxbRtbMTsyNTU7MjU1OzI1NXTb29vb29vb29vb29vbG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF0xMTExMTExMTExMTEs8TExNvb29sg29vb29vb29vb29vb29vb29vb29vb3xtbMTszNG0bWzE7ODc7ODc7MjU1dNvb29vbG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF029sgINvb29wNChtbMW0bWzE7MjU1OzI1NTsyNTV0293d3d3d3d3d3d3b2yAbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXTNL81bxMRdzc3NG1sxbRtbMTsyNTU7MjU1OzI1NXQgG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF0sxtbMTszMW0bWzE7MjU1Ozg3Ozg3dCAbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXQ9Pdvb29vbINvb29vb29vb29vb29vb29vb29sg29sbWzE7NDc7MzRtG1swOzE3MTsxNzE7MTcxdBtbMTs4Nzs4NzsyNTV039/f2xtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdNvb2yAg29vb3A0KG1sxbRtbMTsyNTU7MjU1OzI1NXTb29vb29vb29vb29vb3Nzc3Nzc3Nzc3Nzc3NzcG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF029vb29vb29zf29vb29vb29vb29vb29vb29/c3N/b29vb29vb2yDf29vb29wNChtbNDM7MzBtG1swOzE3MTs4NzswdBtbMTswOzA7MHQgIBtbMTs0MG0bWzA7MDswOzB0G1sxOzg3Ozg3Ozg3dN/f39/f39/f39/f39/f39/f39/f39/f39/fG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF029vb29vf39/f3N/f29vb29vb2xtbMTszNG0bWzE7ODc7ODc7MjU1dNvb29sbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXTbINvb29vb29vb29vb29vc3Nzf29vb3A0KG1s0MzszMG0bWzA7MTcxOzg3OzB0G1sxOzA7MDswdCAgICAgICAgICAgICAgICAgICAgICAgICAgIBtbNDA7MzdtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXTb29vb39zb29vb29vb3Nzc3N/fG1sxOzM0bRtbMTs4Nzs4NzsyNTV029vb29sbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXTc29zf29vb29vb29vb29vb29vb3N/f29vb3A0KG1s0MzszMG0bWzA7MTcxOzg3OzB0G1sxOzA7MDswdCAgICAgICAgICAgICAgICAgICAgICAgICAgIBtbNDc7MzdtG1swOzE3MTsxNzE7MTcxdBtbMTsxNzE7MTcxOzE3MXTb29sbWzQwbRtbMDswOzA7MHTb29vb29vb29vb29vb29vbG1sxOzM0bRtbMTs4Nzs4NzsyNTV029vb29vbG1swbRtbMDswOzA7MHQbWzE7MTcxOzE3MTsxNzF029vb29vb29vb29vb29vb29vb29vb3Nzf29vcDQobWzQzOzMwbRtbMDsxNzE7ODc7MHQbWzE7MDswOzB0ICAgICAgICAgICAgICAgICAgICAgICAgICAg3xtbNDc7MzdtG1swOzE3MTsxNzE7MTcxdBtbMTsxNzE7MTcxOzE3MXTb29vbG1s0MG0bWzA7MDswOzB02xtbNDdtG1swOzE3MTsxNzE7MTcxdNsbWzQwbRtbMDswOzA7MHTbG1s0N20bWzA7MTcxOzE3MTsxNzF029vbG1s0MG0bWzA7MDswOzB029vb29vb29sbWzE7NDc7MzRtG1swOzE3MTsxNzE7MTcxdBtbMTs4Nzs4NzsyNTV039vb2xtbNDBtG1swOzA7MDswdNvb2xtbNDdtG1swOzE3MTsxNzE7MTcxdNwbWzBtG1swOzA7MDswdBtbMTsxNzE7MTcxOzE3MXTb29vb29vb29vb29vb29vb29vb29vb3Nvb3BtbNDM7MzBtG1swOzE3MTs4NzswdBtbMTswOzA7MHQgICAgICAgICAgICAgICAgICAgICAgICAgICAg39/f39/fG1s0MDszN20bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdN/f39/f29vb29vb29vb29vbG1sxOzQ3OzM0bRtbMDsxNzE7MTcxOzE3MXQbWzE7ODc7ODc7MjU1dN/f3xtbNDRtG1swOzA7MDsxNzF0398bWzA7NDRtG1swOzA7MDsxNzF0G1sxOzE3MTsxNzE7MTcxdN8bWzQwbRtbMDswOzA7MHTf29vb29/f39vb29vb29vb29vb29vb2xtbNDM7MzBtG1swOzE3MTs4NzswdBtbMTswOzA7MHQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgG1s0MDszM20bWzA7MDswOzB0G1sxOzE3MTs4NzswdCAbWzM3bRtbMTsxNzE7MTcxOzE3MXQgG1szM20bWzE7MTcxOzg3OzB0IBtbMzdtG1sxOzE3MTsxNzE7MTcxdCDb29vb29vb29vb29vb2xtbNDRtG1swOzA7MDsxNzF0ICDbG1s0MG0bWzA7MDswOzB03Nzc3Nvb29zc3N/f29vb29vb29vb3xtbNDM7MzBtG1swOzE3MTs4NzswdBtbMTswOzA7MHQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgG1s0MDszN20bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdBtbNUPbG1sxOzQ3OzMwbRtbMDsxNzE7MTcxOzE3MXQbWzE7ODc7ODc7ODd0TXlzdGljIEJCUxtbMG0bWzA7MDswOzB0G1sxOzE3MTsxNzE7MTcxdNsbWzQ0bRtbMDswOzA7MTcxdCAgG1s0MG0bWzA7MDswOzB029vb29vb29vb29vb29sgIN/f39/f3w0K';
+                var fTelnet = new fTelnetClient('fTelnetContainer', Options);
+            </script>
+        </div>
+    </div>
+    </div>
+</body>
+</html>
